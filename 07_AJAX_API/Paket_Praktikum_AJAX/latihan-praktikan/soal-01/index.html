@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soal 01 — Portal Informasi Praktikum</title>
+  <link rel="icon" href="data:," />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 20px 28px;
+    }
+
+    .page-header {
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      background-color: #dbeafe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #475569;
+      font-size: 0.94rem;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+      color: #0f172a;
+    }
+
+    .card-desc {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* Baris interaksi lokal (bukti tanpa reload) */
+    .local-state-card {
+      margin-bottom: 14px;
+      border-top: 3px solid #2563eb;
+    }
+
+    .local-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px 230px;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .counter-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .counter-value {
+      min-width: 44px;
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+
+    .time-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #334155;
+    }
+
+    /* Dua kolom utama: Pengumuman & Direktori */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .controls-row .field-group {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #115e59;
+    }
+
+    .status-box {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+    }
+
+    .status-box[data-state="loading"] {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .status-box[data-state="success"] {
+      background-color: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #15803d;
+    }
+
+    .status-box[data-state="error"] {
+      background-color: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    pre.pengumuman-box {
+      margin: 0;
+      padding: 14px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      min-height: 112px;
+      color: #0f172a;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #475569;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .meta-bar strong {
+      color: #0f172a;
+    }
+
+    .peserta-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .peserta-item {
+      padding: 7px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .peserta-nama {
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 0.94rem;
+    }
+
+    .peserta-email {
+      font-size: 0.84rem;
+      color: #475569;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    @media (max-width: 860px) {
+      .local-grid,
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <span class="badge">Modul 07 — Soal 01</span>
+      <h1>Portal Informasi Praktikum</h1>
+      <p class="subtitle">
+        Membaca pengumuman dengan XMLHttpRequest dan direktori peserta dengan Fetch API tanpa memuat ulang halaman.
+      </p>
+    </header>
+
+    <section class="card local-state-card" aria-label="Interaksi lokal tanpa reload">
+      <h2>Aktivitas Lokal Praktikan</h2>
+      <p class="card-desc">
+        Catatan, hitungan, dan waktu halaman dibuka tetap terjaga selama dan setelah request AJAX selesai.
+      </p>
+      <div class="local-grid">
+        <div class="field-group">
+          <label for="catatan-praktikan">Catatan praktikan</label>
+          <input
+            id="catatan-praktikan"
+            type="text"
+            placeholder="Ketik catatan praktikum di sini..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="tombol-hitung">Hitungan interaksi</label>
+          <div class="counter-box">
+            <button id="tombol-hitung" type="button" class="btn btn-secondary">
+              Tambah hitungan
+            </button>
+            <span id="nilai-hitungan" class="counter-value" aria-live="polite">0</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Waktu halaman pertama dibuka</label>
+          <div id="waktu-dibuka" class="time-box">-</div>
+        </div>
+      </div>
+    </section>
+
+    <main class="content-grid">
+      <!-- Bagian Pengumuman (XHR) -->
+      <section class="card" aria-label="Pengumuman praktikum">
+        <h2>Pengumuman Praktikum (XHR)</h2>
+        <p class="card-desc">
+          Mengambil teks dari <code>pengumuman.txt</code> menggunakan <code>XMLHttpRequest</code> secara asynchronous.
+        </p>
+
+        <div class="controls-row">
+          <button id="tombol-pengumuman" type="button" class="btn btn-primary">
+            Muat pengumuman
+          </button>
+        </div>
+
+        <div id="status-pengumuman" class="status-box" role="status" data-state="idle">
+          Tekan "Muat pengumuman" untuk mengambil isi pengumuman.
+        </div>
+
+        <pre id="isi-pengumuman" class="pengumuman-box">Belum ada pengumuman yang dimuat.</pre>
+      </section>
+
+      <!-- Bagian Direktori Peserta (Fetch) -->
+      <section class="card" aria-label="Direktori peserta">
+        <h2>Direktori Peserta (Fetch API)</h2>
+        <p class="card-desc">
+          Mengambil maksimal 3 pengguna pertama dari API lokal mock atau JSONPlaceholder.
+        </p>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label for="pilihan-sumber">Sumber data</label>
+            <select id="pilihan-sumber">
+              <option value="mock">Mock lokal (/api/users?delay=1500)</option>
+              <option value="eksternal">JSONPlaceholder (API eksternal)</option>
+            </select>
+          </div>
+          <button id="tombol-peserta" type="button" class="btn btn-primary">
+            Ambil peserta
+          </button>
+        </div>
+
+        <div id="status-peserta" class="status-box" role="status" data-state="idle">
+          Pilih sumber data lalu tekan "Ambil peserta".
+        </div>
+
+        <div class="meta-bar">
+          <span>Sumber: <strong id="info-sumber">-</strong></span>
+          <span>Jumlah ditampilkan: <strong id="info-jumlah">0</strong></span>
+        </div>
+
+        <ul id="daftar-peserta" class="peserta-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soal 02 — Aplikasi Registrasi Peserta React</title>
+  <link rel="icon" href="data:," />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 20px 44px;
+    }
+
+    .page-header {
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      background-color: #dbeafe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #475569;
+      font-size: 0.94rem;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-get {
+      border-top: 3px solid #2563eb;
+    }
+
+    .card-post {
+      border-top: 3px solid #0f766e;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      color: #0f172a;
+    }
+
+    .card-desc {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .controls-row .field-group {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #1d4ed8;
+    }
+
+    .btn-teal {
+      background-color: #0f766e;
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background-color: #115e59;
+    }
+
+    .status-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+    }
+
+    .status-box[data-state="loading"] {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .status-box[data-state="success"] {
+      background-color: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #15803d;
+    }
+
+    .status-box[data-state="empty"] {
+      background-color: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .status-box[data-state="error"] {
+      background-color: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    .endpoint-note {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      margin-bottom: 12px;
+    }
+
+    .peserta-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .peserta-item {
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .peserta-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .peserta-nama {
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 0.94rem;
+    }
+
+    .peserta-email {
+      font-size: 0.83rem;
+      color: #475569;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .id-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #475569;
+      background-color: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .post-result-box {
+      margin-top: 16px;
+      padding: 14px;
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+    }
+
+    .post-result-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: #166534;
+    }
+
+    .post-message {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #15803d;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 4px 10px;
+      font-size: 0.85rem;
+      background-color: #ffffff;
+      border: 1px solid #dcfce7;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .result-key {
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .result-val {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="../../vendor/react.development.js"></script>
+  <script src="../../vendor/react-dom.development.js"></script>
+  <script src="../../vendor/axios.min.js"></script>
+  <script src="../../vendor/babel.min.js"></script>
+  <script type="text/babel" data-presets="react" src="app.jsx"></script>
+</body>
+</html>
